@@ -1,0 +1,140 @@
+{
+    "techCategories": [
+        {
+            "name": "General",
+            "description": "General tech for out of game scenarios.",
+            "techs": [
+                {
+                    "id": "1",
+                    "name": "canPrepareForLevel",
+                    "techRequires": [],
+                    "description": "Whether or not the player can prepare for parts of the level that are out of vision. For example, being able to remember what part of a level comes next and prepare for it without seeing it. This should be disabled in non-static levels."
+                },
+                {
+                    "id": "2",
+                    "name": "canBePatient",
+                    "techRequires": [],
+                    "description": "Whether or not the player can be patient and wait for the right time to perform an action for up to 30 seconds."
+                }
+            ]
+        },
+        {
+            "name": "Movement",
+            "description": "Techs related to basic movement.",
+            "techs": [
+                {
+                    "id": "3",
+                    "name": "canMoveLeft",
+                    "techRequires": [],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can move left."
+                },
+                {
+                    "id": "4",
+                    "name": "canMoveRight",
+                    "techRequires": [],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can move right."
+                },
+                {
+                    "id": "5",
+                    "name": "canJump",
+                    "techRequires": [],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can jump."
+                },
+                {
+                    "id": "6",
+                    "name": "canSlideDownWalls",
+                    "techRequires": [],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can slide down walls."
+                },
+                {
+                    "id": "7",
+                    "name": "canCrouch",
+                    "techRequires": [],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can crouch."
+                },
+                {
+                    "id": "8",
+                    "name": "canWallJump",
+                    "techRequires": ["canSlideDownWalls"],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can jump off a wall. This requires you to slide down a wall and then press the jump button. This is different than doing a normal jump."
+                },
+                {
+                    "id": "9",
+                    "name": "canCrouchOnWalls",
+                    "techRequires": ["canSlideDownWalls", "canCrouch"],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can crouch while sliding down a wall."
+                },
+                {
+                    "id": "10",
+                    "name": "canCrouchMidair",
+                    "techRequires": ["canCrouch"],
+                    "difficulty": "1",
+                    "description": "Whether or not the player can crouch while in midair."
+                },
+                {
+                    "id": "11",
+                    "name": "canSlowFall",
+                    "techRequires": [],
+                    "difficulty": "1",
+                    "description": "Whether or not the player can slow their fall by holding the jump button while falling."
+                },
+                {
+                    "id": "12",
+                    "name": "canCoyoteJump",
+                    "techRequires": ["canJump"],
+                    "difficulty": "1",
+                    "description": "Whether or not the player can jump within a short time after leaving a platform."
+                },
+                {
+                    "id": "13",
+                    "name": "canTrivialMoveMidair",
+                    "techRequires": ["canMoveLeft", "canMoveRight"],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can move left and right while in midair."
+                },
+                {
+                    "id": "14",
+                    "name": "canMoveMidair",
+                    "techRequires": ["canTrivialMoveMidair"],
+                    "difficulty": "1",
+                    "description": "Whether or not the player can move left and right while in midair with precision, for example wrapping around a platform or adjusting your jump to land on a small platform."
+                },
+                {
+                    "id": "15",
+                    "name": "canDie",
+                    "techRequires": [],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can die. This is useful for gaining invincibility frames."
+                },
+                {
+                    "id": "16",
+                    "name": "canTrivialUseInvincibilityFrames",
+                    "techRequires": ["canDie"],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can use invincibility frames."
+                },
+                {
+                    "id": "17",
+                    "name": "canTrivialBounceOffGoomba",
+                    "techRequires": ["canJump"],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can trivially bounce off a Goomba."
+                },
+                {
+                    "id": "18",
+                    "name": "canBounceOffGoomba",
+                    "techRequires": ["canTrivialBounceOffGoomba"],
+                    "difficulty": "1",
+                    "description": "Whether or not the player can bounce off a Goomba in a way that allows them to gain height, for example by doing a jump and then bouncing off a Goomba while holding the jump button to gain extra height."
+                }
+            ]
+        }
+    ]
+}

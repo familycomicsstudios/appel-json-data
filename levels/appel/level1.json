@@ -1,0 +1,67 @@
+{
+    "id": "1",
+    "name": "Spiked",
+    "game": "Appel",
+    "description": "The first level of the game. Can be accessed through the main game's level select menu.",
+    "hue": "0",
+    "hue2": "0",
+    "nodes": [
+        {
+            "id": "1",
+            "name": "Player Spawn Point",
+            "nodeType": "spawn",
+            "nodeSubType": "natural",
+            "useImplicitSpawnHere": true,
+            "useImplicitRespawnHere": true
+        },
+        {
+            "id": "2",
+            "name": "Endflag",
+            "nodeType": "endflag",
+            "nodeSubType": "block",
+            "useImplicitFinishLevelHere": true
+        },
+        {
+            "id": "3",
+            "name": "Red Apple",
+            "nodeType": "collectible",
+            "nodeSubType": "redapple",
+            "useImplicitCollect": true
+        }
+    ],
+    "strats": [
+        {
+            "id": "1",
+            "name": "Base",
+            "description": "Complete the level by reaching the endflag from the spawn point.",
+            "link": [1, 2],
+            "requires": [
+                "canMoveRight",
+                "canJump",
+                {"or": ["canMoveLeft", "canBounceOffGoomba"]}
+            ]
+        },
+        {
+            "id": "2",
+            "name": "Red Apple",
+            "description": "Collect the red apple from the start of the level.",
+            "link": [1, 3],
+            "requires": [
+                "canMoveRight",
+                "canMoveLeft",
+                "canJump"
+            ]
+        },
+        {
+            "id": "3",
+            "name": "Red Apple to Endflag",
+            "description": "After collecting the red apple, reach the endflag.",
+            "link": [3, 2],
+            "requires": [
+                "canMoveRight",
+                "canJump",
+                {"or": ["canMoveLeft", "canBounceOffGoomba"]}
+            ]
+        }
+    ]
+}
