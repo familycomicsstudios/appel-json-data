@@ -62,6 +62,17 @@
                 "canJump",
                 {"or": ["canMoveLeft", "canBounceOffGoomba"]}
             ]
+        },
+        {
+            "id": "4",
+            "name": "18.93s Final Time",
+            "description": "Complete the level in under 18.93 seconds. This can happen by holding right the entire time you go through the level.",
+            "link": [1, 2],
+            "requires": [
+                "canMoveRight",
+                "canJump",
+                "canBounceOffGoomba"
+            ]
         }
     ]
 }

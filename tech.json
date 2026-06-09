@@ -7,13 +7,13 @@
                 {
                     "id": "1",
                     "name": "canPrepareForLevel",
-                    "techRequires": [],
+                    "requires": [],
                     "description": "Whether or not the player can prepare for parts of the level that are out of vision. For example, being able to remember what part of a level comes next and prepare for it without seeing it. This should be disabled in non-static levels."
                 },
                 {
                     "id": "2",
                     "name": "canBePatient",
-                    "techRequires": [],
+                    "requires": [],
                     "description": "Whether or not the player can be patient and wait for the right time to perform an action for up to 30 seconds."
                 }
             ]
@@ -25,114 +25,205 @@
                 {
                     "id": "3",
                     "name": "canMoveLeft",
-                    "techRequires": [],
+                    "requires": [],
                     "difficulty": "0",
                     "description": "Whether or not the player can move left."
                 },
                 {
                     "id": "4",
                     "name": "canMoveRight",
-                    "techRequires": [],
+                    "requires": [],
                     "difficulty": "0",
                     "description": "Whether or not the player can move right."
                 },
                 {
                     "id": "5",
                     "name": "canJump",
-                    "techRequires": [],
+                    "requires": [],
                     "difficulty": "0",
                     "description": "Whether or not the player can jump."
                 },
                 {
                     "id": "6",
                     "name": "canSlideDownWalls",
-                    "techRequires": [],
+                    "requires": [],
                     "difficulty": "0",
                     "description": "Whether or not the player can slide down walls."
                 },
                 {
                     "id": "7",
                     "name": "canCrouch",
-                    "techRequires": [],
+                    "requires": [],
                     "difficulty": "0",
                     "description": "Whether or not the player can crouch."
                 },
                 {
                     "id": "8",
                     "name": "canWallJump",
-                    "techRequires": ["canSlideDownWalls"],
+                    "requires": ["canSlideDownWalls"],
                     "difficulty": "0",
                     "description": "Whether or not the player can jump off a wall. This requires you to slide down a wall and then press the jump button. This is different than doing a normal jump."
                 },
                 {
                     "id": "9",
                     "name": "canCrouchOnWalls",
-                    "techRequires": ["canSlideDownWalls", "canCrouch"],
+                    "requires": ["canSlideDownWalls", "canCrouch"],
                     "difficulty": "0",
                     "description": "Whether or not the player can crouch while sliding down a wall."
                 },
                 {
                     "id": "10",
                     "name": "canCrouchMidair",
-                    "techRequires": ["canCrouch"],
+                    "requires": ["canCrouch"],
                     "difficulty": "1",
                     "description": "Whether or not the player can crouch while in midair."
                 },
                 {
                     "id": "11",
                     "name": "canSlowFall",
-                    "techRequires": [],
+                    "requires": [],
                     "difficulty": "1",
                     "description": "Whether or not the player can slow their fall by holding the jump button while falling."
                 },
                 {
                     "id": "12",
                     "name": "canCoyoteJump",
-                    "techRequires": ["canJump"],
+                    "requires": ["canJump"],
                     "difficulty": "1",
                     "description": "Whether or not the player can jump within a short time after leaving a platform."
                 },
                 {
                     "id": "13",
                     "name": "canTrivialMoveMidair",
-                    "techRequires": ["canMoveLeft", "canMoveRight"],
+                    "requires": ["canMoveLeft", "canMoveRight"],
                     "difficulty": "0",
                     "description": "Whether or not the player can move left and right while in midair."
                 },
                 {
                     "id": "14",
                     "name": "canMoveMidair",
-                    "techRequires": ["canTrivialMoveMidair"],
+                    "requires": ["canTrivialMoveMidair"],
                     "difficulty": "1",
                     "description": "Whether or not the player can move left and right while in midair with precision, for example wrapping around a platform or adjusting your jump to land on a small platform."
                 },
                 {
                     "id": "15",
                     "name": "canDie",
-                    "techRequires": [],
+                    "requires": [],
                     "difficulty": "0",
                     "description": "Whether or not the player can die. This is useful for gaining invincibility frames."
                 },
                 {
                     "id": "16",
                     "name": "canTrivialUseInvincibilityFrames",
-                    "techRequires": ["canDie"],
+                    "requires": ["canDie"],
                     "difficulty": "0",
                     "description": "Whether or not the player can use invincibility frames."
                 },
                 {
                     "id": "17",
                     "name": "canTrivialBounceOffGoomba",
-                    "techRequires": ["canJump"],
+                    "requires": ["canJump"],
                     "difficulty": "0",
                     "description": "Whether or not the player can trivially bounce off a Goomba."
                 },
                 {
                     "id": "18",
                     "name": "canBounceOffGoomba",
-                    "techRequires": ["canTrivialBounceOffGoomba"],
+                    "requires": ["canTrivialBounceOffGoomba"],
                     "difficulty": "1",
                     "description": "Whether or not the player can bounce off a Goomba in a way that allows them to gain height, for example by doing a jump and then bouncing off a Goomba while holding the jump button to gain extra height."
+                },
+                {
+                    "id": "19",
+                    "name": "canOneSidedWallJump",
+                    "requires": ["canJump", "canSlideDownWalls", "canWallJump", "canCoyoteJump"],
+                    "difficulty": "2",
+                    "description": "Whether or not the player can perform a one-sided wall jump. This is where you walljump onto a wall, slide down it, fall off the wall, and jump quickly."
+                },
+                {
+                    "id": "20",
+                    "name": "canSingleOneSidedWallJump",
+                    "requires": ["canJump", "canSlideDownWalls", "canCoyoteJump"],
+                    "difficulty": "2",
+                    "description": "Whether or not the player can perform a single one-sided wall jump. This can be performed by walking off a platform without jumping and then doing a one-sided wall jump. This only works once but causes extra height gain."
+                },
+                {
+                    "id": "21",
+                    "name": "canSmallJump",
+                    "requires": ["canJump"],
+                    "difficulty": "1",
+                    "description": "Whether or not the player can perform a small jump by tapping the jump button for one frame."
+                },
+                {
+                    "id": "22",
+                    "name": "canLiteJump",
+                    "requires": ["canSmallJump", "canCrouchMidair"],
+                    "difficulty": "2",
+                    "description": "Whether or not the player can perform a lite jump by tapping the jump button for one frame to jump towards a spike on the ceiling and then crouching at the peak of the jump to avoid hitting the spike."
+                },
+                {
+                    "id": "23",
+                    "name": "canAdvancedOneSidedWallJump",
+                    "requires": ["canOneSidedWallJump"],
+                    "difficulty": "3",
+                    "description": "Whether or not the player can perform a sidejump that requires you to fall the maximum distance off a wall before doing the one-sided wall jump."
+                },
+                {
+                    "id": "24",
+                    "name": "canAdvancedSingleOneSidedWallJump",
+                    "requires": ["canSingleOneSidedWallJump"],
+                    "difficulty": "3",
+                    "description": "Whether or not the player can perform a single one-sided wall jump that requires you to fall the maximum distance off a wall before doing the single one-sided wall jump."
+                },
+                {
+                    "id": "25",
+                    "name": "canGapOneSidedWallJump",
+                    "requires": ["canOneSidedWallJump"],
+                    "difficulty": "3",
+                    "description": "Whether or not the player can perform a one-sided wall jump that goes over a 1 block gap."
+                },
+                {
+                    "id": "26",
+                    "name": "canSpikeOneSidedWallJump",
+                    "requires": ["canOneSidedWallJump", "canMoveMidair"],
+                    "difficulty": "4",
+                    "description": "Whether or not the player can perform a one-sided wall jump that requires you to jump around a spike placed on the wall."
+                },
+                {
+                    "id": "27",
+                    "name": "canSideWallJump",
+                    "requires": ["canOneSidedWallJump"],
+                    "difficulty": "3",
+                    "description": "Whether or not the player can perform a side wall jump. This involves doing a one sided wall jump but not returning to the wall you jumped off of, but instead going to the side."
+                },
+                {
+                    "id": "28",
+                    "name": "canSideSingleOneSidedWallJump",
+                    "requires": ["canSingleOneSidedWallJump"],
+                    "difficulty": "3",
+                    "description": "Whether or not the player can perform a single one-sided wall jump that goes to the side instead of back towards the wall."
+                },
+                {
+                    "id": "29",
+                    "name": "canStickToCeiling",
+                    "requires": ["canJump"],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can stick to the ceiling by holding the jump button while jumping which will cause you to stick to the ceiling until you let go of the jump button."
+                },
+                {
+                    "id": "30",
+                    "name": "canCrouchOnCeiling",
+                    "requires": ["canCrouch", "canStickToCeiling"],
+                    "difficulty": "0",
+                    "description": "Whether or not the player can crouch on the ceiling. This causes you to stick to the ceiling crouched until you let go of the jump button."
+                },
+                {
+                    "id": "31",
+                    "name": "canRoofhang",
+                    "requires": ["canStickToCeiling", "canOneSidedWallJump"],
+                    "difficulty": "4",
+                    "description": "Whether or not the player can hang from the roof after doing a one-sided wall jump. This entails doing a one-sided wall jump on the last frame you possibly can sliding down a wall."
                 }
             ]
         }
